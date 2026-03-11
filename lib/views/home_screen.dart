@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:recipe_hub/views/category_recipes_page.dart';
 import 'package:recipe_hub/views/quick_easy_page.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -77,21 +78,19 @@ class HomeScreen extends StatelessWidget {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 1.9,
-              physics: NeverScrollableScrollPhysics(),
-              children: [
-                CategoryCard("Indian ", Colors.lightBlueAccent),
-                CategoryCard("Italian ", Colors.greenAccent),
-
-                CategoryCard("Turkish ", Colors.red),
-                CategoryCard("Irani ", Colors.yellow),
-              ],
-            ),
+           GridView.count(
+  crossAxisCount: 2,
+  shrinkWrap: true,
+  physics: NeverScrollableScrollPhysics(),
+  crossAxisSpacing: 12,
+  mainAxisSpacing: 12,
+  children: [
+    categoryCard("Indian", Colors.orange, context),
+    categoryCard("Chinese", Colors.red, context),
+    categoryCard("Italian", Colors.green, context),
+    categoryCard("Desserts", Colors.pink, context),
+  ],
+),
             SizedBox(height: 15),
             Text(
               " Popular Recipes",
@@ -132,16 +131,31 @@ Widget quickCard(String emoji, String title) {
   );
 }
 
-Widget CategoryCard(String title, Color color) {
-  return Container(
-    decoration: BoxDecoration(
-      color: color.withOpacity(0.2),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    child: Center(
-      child: Text(
-        title,
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+Widget categoryCard(String title, Color color, BuildContext context) {
+  return GestureDetector(
+    onTap: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => CategoryRecipesPage(
+            categoryName: title,
+          ),
+        ),
+      );
+    },
+    child: Container(
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Center(
+        child: Text(
+          title,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
     ),
   );
